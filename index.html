@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>匿名漂流瓶</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="app-header">
+            <p class="eyebrow">匿名漂流瓶</p>
+            <h1>把想说的话交给海风</h1>
+            <p class="intro">有些话，不必署名。</p>
+        </header>
+
+        <form id="bottle-form" class="bottle-form" novalidate>
+            <label for="bottle-text">写下想说的话</label>
+            <textarea
+                id="bottle-text"
+                name="text"
+                maxlength="300"
+                required
+                placeholder="把此刻的心情装进瓶子……"
+            ></textarea>
+
+            <div class="form-meta">
+                <span id="char-count" class="char-count" aria-live="polite">
+                    0 / 300 字
+                </span>
+                <button id="throw-button" class="primary-button" type="submit">
+                    扔进大海
+                </button>
+            </div>
+
+            <p
+                id="status"
+                class="message"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></p>
+        </form>
+
+        <div class="section-divider">
+            <span>或者</span>
+        </div>
+
+        <button id="pick-button" class="secondary-button" type="button">
+            从海里捞一个漂流瓶
+        </button>
+
+        <article id="bottle-view" class="bottle-view" hidden>
+            <p class="bottle-kicker">你捞到了一个漂流瓶</p>
+            <blockquote id="bottle-text-content" class="bottle-text"></blockquote>
+            <p id="bottle-time" class="bottle-time"></p>
+            <button id="return-button" class="secondary-button" type="button">
+                放回大海
+            </button>
+        </article>
+    </main>
+
+    <dialog id="egg-dialog" class="egg-dialog">
+        <div class="egg-content">
+            <button id="egg-close" class="icon-button" type="button"
+                    aria-label="关闭彩蛋">&times;</button>
+            <p class="eyebrow">彩蛋</p>
+            <h2>被你发现了</h2>
+            <img
+                class="egg-image"
+                src="/assets/images/friend.jpg"
+                alt="朋友的照片"
+            >
+            <button id="egg-return" class="primary-button" type="button">
+                回到海边
+            </button>
+        </div>
+    </dialog>
+
+    <script type="module" src="/assets/app.js"></script>
+</body>
+</html>

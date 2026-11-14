@@ -1,0 +1,6 @@
+.wrangler/
+node_modules/
+.idea/
+.dev.vars
+.env
+.DS_Store
