@@ -141,4 +141,11 @@ returnButton.addEventListener("click", () => {
 eggClose.addEventListener("click", () => eggDialog.close());
 eggReturn.addEventListener("click", () => eggDialog.close());
 
-updateCharCount();
+updateCharCount();fetch("/api/track", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ path: window.location.pathname }),
+    keepalive: true,
+}).catch(() => {
+    // 记录失败不影响网站正常使用
+});
