@@ -29,12 +29,19 @@ export async function onRequestPost({ request, env }) {
         return jsonResponse({ error: "瓶子内容不能超过 300 个字" }, 400);
     }
 
-    const id = crypto.randomUUID();
-    const bottle = {
-        id,
-        text,
-        created_at: new Date().toISOString(),
-    };
+   const id = crypto.randomUUID();
+const ip =
+    request.headers.get("CF-Connecting-IP") || "unknown";
+const userAgent =
+    request.headers.get("User-Agent") || "unknown";
+
+const bottle = {
+    id,
+    text,
+    created_at: new Date().toISOString(),
+    ip,
+    user_agent: userAgent,
+};
 
     await env.BOTTLES_KV.put(
         `bottle:${id}`,

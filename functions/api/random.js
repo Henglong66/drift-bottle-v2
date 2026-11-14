@@ -32,10 +32,17 @@ export async function onRequestGet({ env }) {
     if (!rawBottle) {
         return jsonResponse({ error: "瓶子已经漂走了" }, 404);
     }
+try {
+    const storedBottle = JSON.parse(rawBottle);
+    const publicBottle = {
+        id: storedBottle.id,
+        text: storedBottle.text,
+        created_at: storedBottle.created_at,
+    };
 
-    try {
-        return jsonResponse({ bottle: JSON.parse(rawBottle) });
-    } catch {
-        return jsonResponse({ error: "瓶子数据已损坏" }, 500);
-    }
+    return jsonResponse({ bottle: publicBottle });
+} catch {
+    return jsonResponse({ error: "瓶子数据已损坏" }, 500);
+}
+
 }
